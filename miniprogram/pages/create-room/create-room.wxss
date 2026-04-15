@@ -1,0 +1,100 @@
+/* pages/create-room/create-room.wxss */
+.form-section {
+  margin-bottom: 32rpx;
+}
+
+.form-item {
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 12rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.input {
+  width: 100%;
+  font-size: 32rpx;
+}
+
+.qrcode-section {
+  text-align: center;
+  padding: 48rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 32rpx;
+}
+
+.qrcode-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.qrcode-code {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #07c160;
+  letter-spacing: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.qrcode-tip {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.members-section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.members-list {
+  background: #fff;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.member-item:last-child {
+  border-bottom: none;
+}
+
+.member-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.member-name {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.admin-badge {
+  font-size: 24rpx;
+  color: #07c160;
+  padding: 4rpx 12rpx;
+  border: 1rpx solid #07c160;
+  border-radius: 20rpx;
+}
+
+.action-section {
+  margin-top: 48rpx;
+}

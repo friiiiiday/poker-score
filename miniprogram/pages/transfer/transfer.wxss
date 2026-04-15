@@ -1,0 +1,156 @@
+/* pages/transfer/transfer.wxss */
+.container {
+  min-height: 100vh;
+  background: #f2f2f7;
+  padding: 32rpx;
+  padding-bottom: 200rpx;
+}
+
+.header {
+  text-align: center;
+  padding: 32rpx 0;
+}
+
+.title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #1c1c1e;
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #8e8e93;
+}
+
+.section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #8e8e93;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+  margin-bottom: 16rpx;
+}
+
+/* 成员列表 */
+.member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.member-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+  background: #f2f2f7;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.member-item.selected {
+  background: rgba(0, 122, 255, 0.1);
+  border: 2rpx solid #007aff;
+}
+
+.member-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  margin-bottom: 8rpx;
+}
+
+.member-name {
+  font-size: 24rpx;
+  color: #1c1c1e;
+}
+
+.check-icon {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  width: 32rpx;
+  height: 32rpx;
+  background: #007aff;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 金额输入 */
+.amount-input-wrap {
+  display: flex;
+  align-items: center;
+  background: #f2f2f7;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.currency {
+  font-size: 28rpx;
+  color: #8e8e93;
+  margin-right: 12rpx;
+}
+
+.amount-input {
+  flex: 1;
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #1c1c1e;
+}
+
+.quick-amounts {
+  display: flex;
+  gap: 12rpx;
+}
+
+.quick-btn {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx;
+  background: #f2f2f7;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #1c1c1e;
+  transition: all 0.2s;
+}
+
+.quick-btn.active {
+  background: #007aff;
+  color: #fff;
+}
+
+/* 确认按钮 */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+}
+
+.btn-confirm {
+  background: #007aff;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 24rpx;
+}

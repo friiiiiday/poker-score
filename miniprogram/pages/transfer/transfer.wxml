@@ -1,0 +1,51 @@
+<!--pages/transfer/transfer.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">转账</text>
+    <text class="subtitle">选择接收人和金额</text>
+  </view>
+
+  <!-- 选择接收人 -->
+  <view class="section">
+    <view class="section-title">接收人</view>
+    <view class="member-list">
+      <view wx:for="{{members}}" wx:key="user_id"
+        class="member-item {{selectedMembers.indexOf(item.user_id) > -1 ? 'selected' : ''}}"
+        bindtap="toggleMember"
+        data-user-id="{{item.user_id}}"
+        data-nickname="{{item.nickname}}">
+        <image class="member-avatar" src="{{item.avatar}}" />
+        <text class="member-name">{{item.nickname}}</text>
+        <view wx:if="{{selectedMembers.indexOf(item.user_id) > -1}}" class="check-icon">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入金额 -->
+  <view class="section">
+    <view class="section-title">金额</view>
+    <view class="amount-input-wrap">
+      <text class="currency">积分</text>
+      <input class="amount-input"
+        type="number"
+        placeholder="0"
+        value="{{amount}}"
+        bindinput="onAmountInput" />
+    </view>
+    <view class="quick-amounts">
+      <view wx:for="{{[5, 10, 20, 50]}}" wx:key="*this"
+        class="quick-btn {{amount == item ? 'active' : ''}}"
+        bindtap="setAmount"
+        data-amount="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 确认按钮 -->
+  <view class="footer">
+    <button class="btn-confirm" bindtap="confirmTransfer">
+      确认转账
+    </button>
+  </view>
+</view>

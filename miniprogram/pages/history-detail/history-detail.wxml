@@ -1,0 +1,36 @@
+<!--pages/history-detail/history-detail.wxml-->
+<view class="container">
+  <view class="room-header">
+    <text class="room-name">{{room.name || '未命名房间'}}</text>
+    <text class="room-time">{{timeText}}</text>
+  </view>
+
+  <view class="members-section">
+    <view class="section-title">最终积分</view>
+    <view class="members-list">
+      <view wx:for="{{members}}" wx:key="user_id" class="member-item">
+        <view class="member-left">
+          <image class="member-avatar" src="{{item.avatar}}" />
+          <text class="member-name">{{item.nickname}}</text>
+        </view>
+        <text class="member-score {{item.score >= 0 ? 'text-success' : 'text-danger'}}">
+          {{item.score >= 0 ? '+' : ''}}{{item.score}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="transfers-section">
+    <view class="section-title">转账记录</view>
+    <view wx:if="{{transfers.length === 0}}" class="empty">暂无记录</view>
+    <view wx:for="{{transfers}}" wx:key="transfer_id" class="transfer-item">
+      <view class="transfer-info">
+        <text class="transfer-from">{{item.from_name}}</text>
+        <text class="transfer-arrow">→</text>
+        <text class="transfer-to">{{item.to_name}}</text>
+      </view>
+      <text class="transfer-amount">{{item.amount}}</text>
+      <text class="transfer-time">{{item.timeText}}</text>
+    </view>
+  </view>
+</view>

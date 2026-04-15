@@ -1,0 +1,263 @@
+/* pages/room/room.wxss */
+.container {
+  min-height: 100vh;
+  background: #f2f2f7;
+  padding: 32rpx;
+  padding-bottom: 200rpx;
+}
+
+/* 顶部 */
+.header {
+  text-align: center;
+  padding: 32rpx 0;
+}
+
+.room-title {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #1c1c1e;
+  margin-bottom: 12rpx;
+}
+
+.room-code {
+  display: inline-block;
+  background: #f2f2f7;
+  color: #8e8e93;
+  font-size: 26rpx;
+  padding: 8rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+/* 状态横幅 */
+.status-banner {
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.status-banner.waiting {
+  background: rgba(255, 149, 0, 0.1);
+}
+
+.status-banner.playing {
+  background: rgba(52, 199, 89, 0.1);
+}
+
+.status-banner.ended {
+  background: rgba(142, 142, 147, 0.1);
+}
+
+.status-text {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.status-banner.waiting .status-text {
+  color: #ff9500;
+}
+
+.status-banner.playing .status-text {
+  color: #34c759;
+}
+
+.status-banner.ended .status-text {
+  color: #8e8e93;
+}
+
+/* 区块 */
+.section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 0 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0 16rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #8e8e93;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+/* 排行榜 */
+.rank-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f2f2f7;
+}
+
+.rank-item:last-child {
+  border-bottom: none;
+}
+
+.rank-num {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f2f7;
+  border-radius: 50%;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #8e8e93;
+  margin-right: 12rpx;
+}
+
+.rank-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+}
+
+.rank-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.rank-name {
+  font-size: 30rpx;
+  color: #1c1c1e;
+  margin-right: 8rpx;
+}
+
+.admin-badge {
+  font-size: 20rpx;
+  color: #007aff;
+  background: rgba(0, 122, 255, 0.1);
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+}
+
+.rank-score {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-right: 12rpx;
+}
+
+.rank-score.positive {
+  color: #34c759;
+}
+
+.rank-score.negative {
+  color: #ff3b30;
+}
+
+.kick-btn {
+  font-size: 24rpx;
+  color: #ff3b30;
+  padding: 8rpx 16rpx;
+  border: 1rpx solid #ff3b30;
+  border-radius: 8rpx;
+}
+
+/* 转账记录 */
+.empty-tip {
+  text-align: center;
+  padding: 32rpx 0;
+  color: #8e8e93;
+  font-size: 28rpx;
+}
+
+.transfer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f2f2f7;
+}
+
+.transfer-item:last-child {
+  border-bottom: none;
+}
+
+.transfer-name {
+  font-size: 28rpx;
+  color: #1c1c1e;
+  flex: 1;
+}
+
+.transfer-name:first-child {
+  text-align: left;
+}
+
+.transfer-name:last-child {
+  text-align: right;
+}
+
+.transfer-amount {
+  font-size: 26rpx;
+  color: #007aff;
+  font-weight: 600;
+  padding: 0 16rpx;
+}
+
+/* 底部操作 */
+.footer-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  display: flex;
+  gap: 16rpx;
+}
+
+.btn-start {
+  flex: 1;
+  background: #34c759;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 24rpx;
+}
+
+.btn-transfer {
+  flex: 1;
+  background: #007aff;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 24rpx;
+}
+
+.btn-end {
+  flex: 1;
+  background: #ff3b30;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 24rpx;
+}
+
+.btn-back {
+  flex: 1;
+  background: #f2f2f7;
+  color: #8e8e93;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 24rpx;
+}

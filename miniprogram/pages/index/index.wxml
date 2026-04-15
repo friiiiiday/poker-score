@@ -1,0 +1,77 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 未登录 -->
+  <view wx:if="{{!userInfo}}" class="login-section">
+    <view class="logo-wrap">
+      <view class="logo">🃏</view>
+    </view>
+    <view class="title">扑克积分</view>
+    <view class="desc">记录牌局，轻松结算</view>
+    <button class="btn-login" bindtap="handleLogin">微信登录</button>
+  </view>
+
+  <!-- 已登录 -->
+  <view wx:else class="main-section">
+    <!-- 用户卡片 -->
+    <view class="user-card">
+      <view class="user-info">
+        <image class="avatar" src="{{userInfo.avatarUrl}}" />
+        <view class="user-text">
+          <text class="nickname">{{userInfo.nickName}}</text>
+        </view>
+      </view>
+      <view class="stats-row">
+        <view class="stat-box">
+          <text class="stat-num">{{stats.total_games}}</text>
+          <text class="stat-label">总局数</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-box">
+          <text class="stat-num {{stats.total_score >= 0 ? 'positive' : 'negative'}}">
+            {{stats.total_score >= 0 ? '+' : ''}}{{stats.total_score}}
+          </text>
+          <text class="stat-label">总积分</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷操作 -->
+    <view class="action-card" bindtap="enterRoom">
+      <view class="action-icon">🚀</view>
+      <view class="action-content">
+        <text class="action-title">面对面开始游戏</text>
+        <text class="action-desc">输入相同数字，即可进入同一房间</text>
+      </view>
+      <text class="action-arrow">›</text>
+    </view>
+
+    <!-- 当前房间 -->
+    <view wx:if="{{currentRoom}}" class="current-room-card" bindtap="enterCurrentRoom">
+      <view class="room-dot"></view>
+      <view class="room-content">
+        <text class="room-name">{{currentRoom.name || '未命名房间'}}</text>
+        <text class="room-status">进行中 · 房间码 {{currentRoom.code}}</text>
+      </view>
+      <text class="room-arrow">›</text>
+    </view>
+
+    <!-- 历史战绩 -->
+    <view class="history-section">
+      <view class="section-header">
+        <text class="section-title">历史战绩</text>
+      </view>
+      <view wx:if="{{history.length === 0}}" class="empty-state">
+        <text class="empty-text">暂无记录</text>
+      </view>
+      <view wx:for="{{history}}" wx:key="room_id" class="history-item" bindtap="viewHistory" data-room-id="{{item.room_id}}">
+        <view class="history-left">
+          <text class="history-name">{{item.name || '未命名房间'}}</text>
+          <text class="history-time">{{item.timeText}}</text>
+        </view>
+        <view class="history-score {{item.score >= 0 ? 'positive' : 'negative'}}">
+          {{item.score >= 0 ? '+' : ''}}{{item.score}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

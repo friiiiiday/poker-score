@@ -1,0 +1,19 @@
+<!--pages/join-room/join-room.wxml-->
+<view class="container">
+  <view class="input-section">
+    <view class="section-title">输入房间码</view>
+    <view class="code-inputs">
+      <input wx:for="{{[0,1,2,3,4,5]}}" wx:key="*this" 
+             class="code-input" 
+             type="number" 
+             maxlength="1"
+             data-index="{{item}}"
+             value="{{code[item]}}"
+             bindinput="onCodeInput"
+             focus="{{focusIndex === item}}" />
+    </view>
+    <view class="tip">请输入 6 位房间码</view>
+  </view>
+
+  <button class="btn-primary" bindtap="joinRoom" disabled="{{code.length !== 6}}">加入房间</button>
+</view>

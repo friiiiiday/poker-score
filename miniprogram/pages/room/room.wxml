@@ -1,0 +1,77 @@
+<!--pages/room/room.wxml-->
+<view class="container">
+  <!-- 顶部信息 -->
+  <view class="header">
+    <view class="room-title">{{room.name || '扑克房间'}}</view>
+    <view class="room-code">房间码: {{room.code}}</view>
+  </view>
+
+  <!-- 状态提示 -->
+  <view wx:if="{{room.status === 'waiting'}}" class="status-banner waiting">
+    <text class="status-text">等待管理员开始游戏</text>
+  </view>
+  <view wx:elif="{{room.status === 'playing'}}" class="status-banner playing">
+    <text class="status-text">游戏进行中</text>
+  </view>
+  <view wx:else class="status-banner ended">
+    <text class="status-text">游戏已结束</text>
+  </view>
+
+  <!-- 积分排行 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">积分排行</text>
+      <text class="section-count">{{members.length}}人</text>
+    </view>
+    <view class="rank-list">
+      <view wx:for="{{members}}" wx:key="user_id" class="rank-item">
+        <view class="rank-num">{{index + 1}}</view>
+        <image class="rank-avatar" src="{{item.avatar}}" />
+        <view class="rank-info">
+          <text class="rank-name">{{item.nickname}}</text>
+          <text wx:if="{{item.user_id === room.admin_id}}" class="admin-badge">管理员</text>
+        </view>
+        <view class="rank-score {{item.score >= 0 ? 'positive' : 'negative'}}">
+          {{item.score >= 0 ? '+' : ''}}{{item.score}}
+        </view>
+        <!-- 踢人按钮 -->
+        <view wx:if="{{isAdmin && item.user_id !== room.admin_id && room.status === 'waiting'}}"
+          class="kick-btn" bindtap="kickMember" data-user-id="{{item.user_id}}" data-nickname="{{item.nickname}}">
+          移除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 转账记录 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">转账记录</text>
+      <text class="section-count">{{transfers.length}}笔</text>
+    </view>
+    <view wx:if="{{transfers.length === 0}}" class="empty-tip">暂无转账记录</view>
+    <view wx:else class="transfer-list">
+      <view wx:for="{{transfers}}" wx:key="transfer_id" class="transfer-item">
+        <text class="transfer-name">{{item.from_name}}</text>
+        <text class="transfer-amount">{{item.amount}}</text>
+        <text class="transfer-name">{{item.to_name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="footer-actions">
+    <button wx:if="{{room.status === 'waiting' && isAdmin}}" class="btn-start" bindtap="startGame">
+      开始游戏
+    </button>
+    <button wx:if="{{room.status === 'playing'}}" class="btn-transfer" bindtap="doTransfer">
+      转账
+    </button>
+    <button wx:if="{{room.status === 'playing' && isAdmin}}" class="btn-end" bindtap="endGame">
+      结束游戏
+    </button>
+    <button wx:if="{{room.status === 'ended'}}" class="btn-back" bindtap="goBack">
+      返回首页
+    </button>
+  </view>
+</view>
